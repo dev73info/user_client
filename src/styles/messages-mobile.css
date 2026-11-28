@@ -53,10 +53,11 @@
     /* 页面外壳左右各留 24px：反向抵消成通栏，宽度不依赖 100vw，避免滚动条算进视口 */
     width: calc(100% + 48px) !important;
     margin: 0 -24px 8px !important;
-    /* 与工作台移动顶栏同高：控件 44px + 8px 上下留白 + 1px 底边 = 61 */
-    min-height: 60px !important;
-    padding: 8px 12px !important;
-    gap: 10px !important;
+    /* 与工作台移动顶栏逐项对齐：min-height 52 起、被 44px 控件撑到 8+44+8+1 = 61；
+       内容左缩 8 / 右缩 12（工作台那条从 -8 通栏起、padding 16/14，落在屏幕上就是 8/12） */
+    min-height: 52px !important;
+    padding: 8px 12px 8px 8px !important;
+    gap: 8px !important;
     border: 0 !important;
     border-bottom: 1px solid color-mix(in srgb, var(--73-ink) 6%, transparent) !important;
     border-radius: 0 !important;

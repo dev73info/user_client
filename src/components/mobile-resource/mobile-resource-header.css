@@ -5,13 +5,14 @@
 .mobile-resource-header {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   width: 100%;
   margin: 0;
   height: auto;
-  /* 与工作台移动顶栏同高：控件 44px + 8px 上下留白 = 60，外框底边 1px，合计 61 */
-  min-height: 60px;
-  padding: 8px 12px;
+  /* 与工作台移动顶栏逐项对齐：min-height 52 起、被 44px 控件撑到 8+44+8+1 = 61；
+     内容左缩 8 / 右缩 12（工作台那条从 -8 通栏起、padding 16/14，落在屏幕上就是 8/12） */
+  min-height: 52px;
+  padding: 8px 12px 8px 8px;
   border: 0;
   border-radius: 0;
   background: transparent;
@@ -22,7 +23,8 @@
   display: flex;
   width: 100%;
   margin: 0;
-  padding: 0 12px 8px;
+  /* 与顶栏同一套内容内缩（左 8 / 右 12） */
+  padding: 0 12px 8px 8px;
 }
 
 .mobile-mode-row :deep(.resource-mode-switch) {
@@ -40,17 +42,18 @@
   align-items: center;
   justify-content: center;
   flex: 0 0 auto;
-  /* 只留图标：36px 方形，与工作台顶栏的菜单键同一规格 */
+  /* 只留图标：36px 方形，与工作台顶栏的菜单键同一规格（浅蓝填充 + 主色图标，
+     即工作台 `--uw-blue-fill` / `--uw-blue-ink` 那一对取值）；描边留给 hover / 聚焦 */
   width: 36px;
   height: 36px;
   min-height: 36px;
   padding: 0;
-  /* 通栏白底里控件用浅灰填充分层，和首页搜索、消息工具栏同一口径；描边留给 hover / 聚焦 */
   border: 1px solid transparent;
   border-radius: var(--73-radius-control);
-  background: var(--73-bg-soft);
-  color: var(--73-ink-soft);
+  background: color-mix(in srgb, var(--73-accent-soft) 90%, transparent);
+  color: var(--73-accent);
   font-size: 18px;
+  font-weight: 600;
   transition:
     border-color 160ms ease,
     color 160ms ease;
