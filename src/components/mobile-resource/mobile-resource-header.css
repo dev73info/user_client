@@ -5,12 +5,13 @@
 .mobile-resource-header {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   width: 100%;
   margin: 0;
   height: auto;
-  min-height: 56px;
-  padding: 6px 12px;
+  /* 控件统一 36px（与工作台移动顶栏的菜单键同档）：8px 上下留白 + 36 + 1px 底边 */
+  min-height: 52px;
+  padding: 8px 12px;
   border: 0;
   border-radius: 0;
   background: transparent;
@@ -37,17 +38,19 @@
 .mobile-resource-menu-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
   flex: 0 0 auto;
-  min-height: 44px;
-  padding: 0 12px;
+  /* 只留图标：36px 方形，与工作台顶栏的菜单键同一规格 */
+  width: 36px;
+  height: 36px;
+  min-height: 36px;
+  padding: 0;
   /* 通栏白底里控件用浅灰填充分层，和首页搜索、消息工具栏同一口径；描边留给 hover / 聚焦 */
   border: 1px solid transparent;
   border-radius: var(--73-radius-control);
   background: var(--73-bg-soft);
   color: var(--73-ink-soft);
-  font-size: 12px;
-  font-weight: 500;
+  font-size: 18px;
   transition:
     border-color 160ms ease,
     color 160ms ease;
@@ -65,8 +68,9 @@
   min-width: 0;
   gap: 9px;
   padding: 0 10px 0 12px;
-  /* 与两侧 44px 的筛选 / 排序按钮同高，顶栏里三件控件对齐 */
-  min-height: 44px;
+  /* 与两侧 36px 的筛选 / 排序按钮同高，顶栏里三件控件对齐 */
+  height: 36px;
+  min-height: 36px;
   border-radius: var(--73-radius-control);
   border: 1px solid transparent;
   background: var(--73-bg-soft);
@@ -102,7 +106,8 @@
   align-items: center;
   gap: 6px;
   flex: 0 0 auto;
-  min-height: 44px;
+  height: 36px;
+  min-height: 36px;
   padding: 0 12px;
   border: 1px solid transparent;
   border-radius: var(--73-radius-control);
@@ -124,7 +129,7 @@
 .mobile-search-input {
   flex: 1;
   min-width: 0;
-  height: 44px;
+  height: 36px;
   border: 0;
   outline: 0;
   appearance: none;

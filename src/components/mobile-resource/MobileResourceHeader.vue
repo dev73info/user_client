@@ -72,7 +72,6 @@ onBeforeUnmount(() => {
       <TIcon>
         <MenuIcon />
       </TIcon>
-      <span>筛选</span>
     </button>
     <form class="mobile-search-form" @submit.prevent>
       <TIcon class="mobile-search-icon">
