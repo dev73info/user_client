@@ -53,10 +53,10 @@
     /* 页面外壳左右各留 24px：反向抵消成通栏，宽度不依赖 100vw，避免滚动条算进视口 */
     width: calc(100% + 48px) !important;
     margin: 0 -24px 8px !important;
-    /* 控件统一 36px（与工作台移动顶栏的菜单键同档）：8px 上下留白 + 36 + 1px 底边 */
-    min-height: 52px !important;
+    /* 与工作台移动顶栏同高：控件 44px + 8px 上下留白 + 1px 底边 = 61 */
+    min-height: 60px !important;
     padding: 8px 12px !important;
-    gap: 8px !important;
+    gap: 10px !important;
     border: 0 !important;
     border-bottom: 1px solid color-mix(in srgb, var(--73-ink) 6%, transparent) !important;
     border-radius: 0 !important;
@@ -64,11 +64,12 @@
     box-shadow: none !important;
   }
 
-  /* 白底顶栏里，搜索与筛选改成浅灰填充 + 8px 圆角，与首页搜索、资源顶栏控件同一口径 */
+  /* 白底顶栏里，搜索与筛选改成浅灰填充 + 8px 圆角，与首页搜索、资源顶栏控件同一口径；
+     高度取 44px 与工作台顶栏的触摸目标一致 */
   .messages-page--standalone .wb-toolbar .wb-toolbar__search,
   .messages-page--standalone .wb-toolbar .wb-toolbar__field {
-    height: 36px !important;
-    min-height: 36px !important;
+    height: 44px !important;
+    min-height: 44px !important;
     border-color: transparent !important;
     border-radius: var(--73-radius-control) !important;
     background: var(--73-bg-soft) !important;
@@ -82,12 +83,13 @@
     width: auto !important;
   }
 
-  /* 顶栏刷新键：组件库 ≤640px 会把 icon-only 强制成 44px，这里收回 36px 与同排控件对齐 */
+  /* 顶栏刷新键：与工作台顶栏读数条里的刷新同一规格（28px），
+     组件库 ≤640px 会把 icon-only 强制成 44px，这里提权收回来 */
   .messages-page--standalone .wb-toolbar__actions .t73-button.messages-toolbar-refresh {
-    width: 36px !important;
-    min-width: 36px !important;
-    height: 36px !important;
-    min-height: 36px !important;
+    width: 28px !important;
+    min-width: 28px !important;
+    height: 28px !important;
+    min-height: 28px !important;
   }
 
   /* 触屏档：会话行改成 IM 式两行（标题行 / 预览行），main 与 side 用 display: contents
