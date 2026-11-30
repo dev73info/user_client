@@ -1,0 +1,115 @@
+/* 门户分页统一层
+   首页免费资源、资源目录、需求大厅、社区中心共用同一套控件：
+   32px 方块、透明底、hover 灰底、当前页实底主色。
+   页面只保留各自的外层排版（工具栏 / 表尾 / 分页卡），不再各写一套按钮。 */
+.ui-pager {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.ui-pager--split {
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ui-pager > button,
+.ui-pager .t73-pagination .t73-pagination__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: var(--73-radius-control);
+  background: transparent;
+  color: var(--73-ink-soft);
+  font-family: var(--73-font-family);
+  font-size: 12px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color var(--73-transition),
+    border-color var(--73-transition),
+    color var(--73-transition);
+}
+
+.ui-pager > button:hover:not(:disabled),
+.ui-pager .t73-pagination .t73-pagination__button:hover:not(:disabled) {
+  border-color: transparent;
+  background: var(--73-inset);
+  color: var(--73-ink);
+}
+
+.ui-pager > button:focus-visible,
+.ui-pager .t73-pagination .t73-pagination__button:focus-visible {
+  outline: none;
+  box-shadow: var(--73-focus-ring);
+}
+
+.ui-pager > button:disabled,
+.ui-pager .t73-pagination .t73-pagination__button:disabled {
+  color: var(--73-ink-placeholder);
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.ui-pager > button.is-active,
+.ui-pager .t73-pagination .t73-pagination__page--active {
+  border-color: var(--73-accent);
+  background: var(--73-accent);
+  color: var(--73-accent-contrast);
+  font-weight: 600;
+}
+
+.ui-pager > button.is-active:hover:not(:disabled),
+.ui-pager .t73-pagination .t73-pagination__page--active:hover:not(:disabled) {
+  border-color: var(--73-accent);
+  background: var(--73-accent);
+  color: var(--73-accent-contrast);
+}
+
+.ui-pager .portal-pagination__ellipsis,
+.ui-pager .catalog-pager__ellipsis,
+.ui-pager .t73-pagination .t73-pagination__gap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 32px;
+  padding: 0 2px;
+  border: 0;
+  background: transparent;
+  color: var(--73-ink-placeholder);
+  font-family: var(--73-font-family);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.ui-pager .t73-pagination .t73-pagination__pages {
+  gap: 4px;
+}
+
+.ui-pager .t73-pagination svg {
+  width: 16px;
+  height: 16px;
+}
+
+.ui-pager__summary {
+  color: var(--73-ink-muted);
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.ui-pager__summary strong {
+  margin: 0 2px;
+  color: var(--73-ink);
+  font-family: var(--73-font-family-mono);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}

@@ -177,8 +177,11 @@ const hallPageRange = computed(() => ({
           </button>
         </div>
 
-        <div v-if="filteredRequirements.length" class="requirement-hall__pager-card">
-          <span class="requirement-hall__pager-range">
+        <div
+          v-if="filteredRequirements.length"
+          class="requirement-hall__pager-card ui-pager ui-pager--split"
+        >
+          <span class="requirement-hall__pager-range ui-pager__summary">
             显示 <strong>{{ hallPageRange.start }} - {{ hallPageRange.end }}</strong> 条，共
             <strong>{{ hallListTotal }}</strong> 项
           </span>
@@ -250,6 +253,15 @@ const hallPageRange = computed(() => ({
   gap: 12px;
 }
 
+.requirement-hall__pager-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 12px;
+}
+
 /* 桌面双栏：左栏撑满与右栏同高，分页卡始终贴在右栏底部，不被列表长度带偏。 */
 @media (min-width: 901px) {
   .portal-page.requirement-hall-page .portal-page__content {
@@ -258,6 +270,11 @@ const hallPageRange = computed(() => ({
 
   .requirement-hall-page .requirement-hall__pager-card {
     margin-top: auto;
+  }
+
+  .requirement-hall-page .requirement-hall__pager {
+    width: auto;
+    margin-left: auto;
   }
 }
 

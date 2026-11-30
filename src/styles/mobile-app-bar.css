@@ -1,0 +1,112 @@
+/* 移动端一级列表页（资源 / 消息）共用的 App 顶栏。
+   两页从底部导航进入，顶栏必须是同一套骨架：
+   36px 主色入口 + 38px 主控区 + 右侧动作，通栏白底吸顶，底部一条细分隔线。
+   图标统一 16px；页面自身只决定内容，不再各写一套高度、图标尺寸和内缩。 */
+
+@media (max-width: 900px) {
+  .mobile-app-bar {
+    --mobile-app-bar-control-height: 38px;
+    --mobile-app-bar-icon-size: 16px;
+
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 8px;
+    width: 100%;
+    min-height: 52px;
+    margin: 0;
+    padding: 8px 12px 8px 8px;
+    border: 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--73-ink) 6%, transparent);
+    border-radius: 0;
+    background: var(--73-surface-strong);
+    box-shadow: none;
+  }
+
+  .mobile-app-bar .t73-icon {
+    font-size: var(--mobile-app-bar-icon-size);
+  }
+
+  .mobile-app-bar > .mobile-app-bar__lead,
+  .mobile-app-bar > .mobile-app-bar__lead-wrap .mobile-app-bar__lead {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 36px;
+    height: 36px;
+    min-height: 36px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: var(--73-radius-control);
+    background: color-mix(in srgb, var(--73-accent-soft) 90%, transparent);
+    color: var(--73-accent);
+    font-size: var(--mobile-app-bar-icon-size);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .mobile-app-bar > .mobile-app-bar__lead:hover,
+  .mobile-app-bar > .mobile-app-bar__lead:focus-visible,
+  .mobile-app-bar > .mobile-app-bar__lead-wrap .mobile-app-bar__lead:hover,
+  .mobile-app-bar > .mobile-app-bar__lead-wrap .mobile-app-bar__lead:focus-visible {
+    border-color: color-mix(in srgb, var(--73-accent) 40%, transparent);
+  }
+
+  .mobile-app-bar > .mobile-app-bar__lead-wrap {
+    display: inline-flex;
+    flex: 0 0 auto;
+  }
+
+  .mobile-app-bar > .mobile-app-bar__body {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: none;
+    height: var(--mobile-app-bar-control-height);
+    min-height: var(--mobile-app-bar-control-height);
+    padding: 0 10px 0 12px;
+    gap: 8px;
+  }
+
+  .mobile-app-bar .mobile-app-bar__body input {
+    height: 100%;
+    font-size: 13px;
+  }
+
+  .mobile-app-bar .mobile-app-bar__body input::placeholder {
+    font-weight: 500;
+  }
+
+  .mobile-app-bar > .mobile-app-bar__action {
+    flex: 0 0 auto;
+    margin-left: 0;
+  }
+
+  .mobile-app-bar .mobile-app-bar__action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    height: var(--mobile-app-bar-control-height);
+    min-height: var(--mobile-app-bar-control-height);
+    padding: 0 10px;
+    border: 1px solid transparent;
+    border-radius: var(--73-radius-control);
+    background: var(--73-bg-soft);
+    color: var(--73-ink-soft);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .mobile-app-bar .mobile-app-bar__action-btn:hover,
+  .mobile-app-bar .mobile-app-bar__action-btn:focus-visible {
+    border-color: color-mix(in srgb, var(--73-accent) 40%, transparent);
+    color: var(--73-accent);
+  }
+
+  .mobile-app-list-page {
+    background: var(--73-bg);
+  }
+}

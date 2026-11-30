@@ -243,6 +243,12 @@
     padding: 10px;
   }
 
+  /* 总览的欢迎卡贴近移动顶栏：外层 10px 内缩之外只再留 8px，
+     不再沿用桌面页纸的 24px 上边距，首屏能多露出一段需求内容。 */
+  .user-workbench__content--workspace :deep(.user-workbench-overview.page-shell.wb-sheet) {
+    padding-top: 8px;
+  }
+
   .user-workbench--messages {
     margin-top: 0;
   }

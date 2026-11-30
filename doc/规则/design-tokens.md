@@ -36,7 +36,7 @@ import './styles/unified-top-card.css' // 3. 统一顶部卡片 —— 实际文
 import './styles/dev.css'              // 4. 开发者侧 —— 实际文件 src/styles/dev.css（driftlint-ignore：同上）
 ```
 
-`home.css`（首页专用）与 `toast.css` 是按需注入的，分别在 `HomeView.vue`、`AppToast.vue` 挂载时才加载。
+`home.css`（首页专用）由 `HomeView.vue` 按需注入；全站提示已统一走 `ui_73info` 的 `TMessage`，本端不再有 `toast.css`。
 
 **页面内不要再套一层滚动容器**——滚动发生在外壳的 `TScrollbar` 上，页内再套一层会让 `sticky` 失效。
 

@@ -8,7 +8,7 @@ import type { RequirementItem } from '@/api/requirements'
 import WorkbenchBarSlot from '@/components/WorkbenchBarSlot.vue'
 import OverviewWelcomeAvatar from '@/components/workbench/OverviewWelcomeAvatar.vue'
 import { useRequirementConversations } from '@/composables/useRequirementConversations'
-import { formatRequirementTime, useRequirementOverview } from '@/composables/useRequirementOverview'
+import { useRequirementOverview } from '@/composables/useRequirementOverview'
 import { formatRequirementDisplayStatus } from '@/shared/requirementRowRules'
 import { isActiveRequirement } from '@/shared/requirementStatus'
 import { useAuthStore } from '@/stores/auth'
@@ -32,6 +32,14 @@ const couponCount = ref(0)
 const refreshing = ref(false)
 
 const recentRequirements = computed(() => sortedRequirements.value.slice(0, 5))
+const overviewRequirements = computed(() => {
+  const seen = new Set<string>()
+  return [...actionableRequirements.value, ...recentRequirements.value].filter((item) => {
+    if (seen.has(item.requirement_id)) return false
+    seen.add(item.requirement_id)
+    return true
+  })
+})
 const loading = computed(() => requirementLoading.value || refreshing.value)
 const greeting = computed(() => {
   const hour = new Date().getHours()
@@ -176,28 +184,32 @@ onMounted(() => {
     </section>
 
     <div class="overview-grid">
-      <section class="overview-panel" aria-labelledby="overview-actionable-title">
+      <section
+        class="overview-panel overview-requirements"
+        aria-labelledby="overview-requirements-title"
+        data-tour="basic:9"
+      >
         <header class="overview-panel__head">
           <div>
-            <h2 id="overview-actionable-title">待处理需求</h2>
-            <p>需要你确认、付款或处理的下一步。</p>
+            <h2 id="overview-requirements-title">我的需求</h2>
+            <p>待处理优先，其余按最近发布展示。</p>
           </div>
           <button class="overview-link" type="button" @click="go('workbench-requirements')">
-            查看全部
+            全部需求
             <span aria-hidden="true">›</span>
           </button>
         </header>
 
-        <div v-if="loading && actionableRequirements.length === 0" class="overview-empty">
+        <div v-if="loading && overviewRequirements.length === 0" class="overview-empty">
           正在加载需求…
         </div>
-        <div v-else-if="actionableRequirements.length === 0" class="overview-empty">
-          <strong>当前没有待处理事项</strong>
-          <span>新需求进入审核或交付节点后，会出现在这里。</span>
+        <div v-else-if="overviewRequirements.length === 0" class="overview-empty">
+          <strong>还没有发布过需求</strong>
+          <span>点击「发布需求」，把想法整理成一份可交付的需求。</span>
         </div>
         <div v-else class="overview-list">
           <button
-            v-for="item in actionableRequirements"
+            v-for="item in overviewRequirements"
             :key="item.requirement_id"
             type="button"
             class="overview-requirement"
@@ -205,11 +217,15 @@ onMounted(() => {
           >
             <span class="overview-requirement__mark" aria-hidden="true">需</span>
             <span class="overview-requirement__main">
-              <strong>{{ item.title }}</strong>
-              <span>{{ item.requirement_id }} · {{ formatBudget(item) }}</span>
-            </span>
-            <span class="overview-status" :class="statusTone(item.status)">
-              {{ displayStatus(item) }}
+              <span class="overview-requirement__title-row">
+                <strong :title="item.title">{{ item.title }}</strong>
+                <span class="overview-status" :class="statusTone(item.status)">
+                  {{ displayStatus(item) }}
+                </span>
+              </span>
+              <span class="overview-requirement__meta">
+                {{ item.requirement_id }} · {{ formatBudget(item) }}
+              </span>
             </span>
             <span class="overview-requirement__arrow" aria-hidden="true">›</span>
           </button>
@@ -243,50 +259,6 @@ onMounted(() => {
           <button type="button" @click="go('workbench-coupons')">
             <span class="overview-shortcut__icon" aria-hidden="true">券</span>
             <span><strong>优惠券中心</strong><small>查看可用券与券码</small></span>
-          </button>
-        </div>
-      </section>
-
-      <section
-        class="overview-panel overview-recent"
-        aria-labelledby="overview-recent-title"
-        data-tour="basic:9"
-      >
-        <header class="overview-panel__head">
-          <div>
-            <h2 id="overview-recent-title">最近需求</h2>
-            <p>按创建时间展示最近 5 条。</p>
-          </div>
-          <button class="overview-link" type="button" @click="go('workbench-requirements')">
-            全部需求
-            <span aria-hidden="true">›</span>
-          </button>
-        </header>
-
-        <div v-if="loading && recentRequirements.length === 0" class="overview-empty">
-          正在加载需求…
-        </div>
-        <div v-else-if="recentRequirements.length === 0" class="overview-empty">
-          <strong>还没有发布过需求</strong>
-          <span>点击「发布需求」，把想法整理成一份可交付的需求。</span>
-        </div>
-        <div v-else class="overview-recent__list">
-          <button
-            v-for="item in recentRequirements"
-            :key="item.requirement_id"
-            type="button"
-            class="overview-recent__row"
-            @click="go('workbench-requirements')"
-          >
-            <span>
-              <strong>{{ item.title }}</strong>
-              <small
-                >{{ item.requirement_id }} · {{ formatRequirementTime(item.created_time) }}</small
-              >
-            </span>
-            <span class="overview-status" :class="statusTone(item.status)">
-              {{ displayStatus(item) }}
-            </span>
           </button>
         </div>
       </section>

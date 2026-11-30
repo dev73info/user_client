@@ -19,7 +19,7 @@ export type SpotlightCard = {
   kind: 'requirement' | 'resource'
   title: string
   summary: string
-  /** 卡片标签：与资源详情页同款胶囊，最多 3 个 */
+  /** 卡片标签：与资源详情页同款胶囊，展示资源当前佩戴的全部标签 */
   tags: string[]
   /** 封面左上：平台 / 品类 */
   badge: string

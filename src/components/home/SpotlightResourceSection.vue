@@ -182,9 +182,13 @@ onBeforeUnmount(() => {
             </span>
           </div>
           <div class="portal-spotlight-card__body">
-            <h3>{{ card.title }}</h3>
-            <p v-if="card.summary">{{ card.summary }}</p>
-            <div v-if="card.tags.length" class="portal-spotlight-card__meta-row">
+            <h3 :title="card.title">{{ card.title }}</h3>
+            <p v-if="card.summary" :title="card.summary">{{ card.summary }}</p>
+            <div
+              v-if="card.tags.length"
+              class="portal-spotlight-card__meta-row"
+              :title="card.tags.join('、')"
+            >
               <strong v-for="tag in card.tags" :key="tag" class="portal-tag">{{ tag }}</strong>
             </div>
           </div>
@@ -300,27 +304,24 @@ onBeforeUnmount(() => {
         </article>
       </div>
 
-      <nav v-if="pageCount > 1" class="portal-pagination" aria-label="免费资源分页">
+      <nav v-if="pageCount > 1" class="portal-pagination ui-pager" aria-label="免费资源分页">
         <button
           class="portal-pagination__nav"
           type="button"
+          aria-label="上一页"
           :disabled="page <= 1"
           @click="goPage(page - 1)"
         >
-          <svg
-            viewBox="0 0 24 24"
-            width="14"
-            height="14"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <polyline points="15 18 9 12 15 6"></polyline>
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path
+              d="M10 4l-4 4 4 4"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
           </svg>
-          上一页
         </button>
         <template v-for="item in paginationItems" :key="item.key">
           <button
@@ -366,22 +367,19 @@ onBeforeUnmount(() => {
         <button
           class="portal-pagination__nav"
           type="button"
+          aria-label="下一页"
           :disabled="page >= pageCount"
           @click="goPage(page + 1)"
         >
-          下一页
-          <svg
-            viewBox="0 0 24 24"
-            width="14"
-            height="14"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <polyline points="9 18 15 12 9 6"></polyline>
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path
+              d="M6 4l4 4-4 4"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
           </svg>
         </button>
       </nav>

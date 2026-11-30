@@ -116,8 +116,8 @@
   display: grid;
   grid-template-columns: minmax(0, 1.45fr) minmax(280px, 0.78fr);
   gap: 16px;
-  /* 两列卡片等高、底边对齐；跨列行（overview-recent）自成一行，高度不受影响 */
-  align-items: stretch;
+  /* 合并后的需求列表比快捷入口长，两列各自按内容收高，避免右侧留出整块空白。 */
+  align-items: start;
 }
 
 .overview-panel {
@@ -127,10 +127,6 @@
   border-radius: 12px;
   background: var(--73-surface);
   box-shadow: 0 1px 2px color-mix(in srgb, var(--73-ink) 5%, transparent);
-}
-
-.overview-recent {
-  grid-column: 1 / -1;
 }
 
 .overview-panel__head {
@@ -193,12 +189,12 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .overview-panel {
-    padding: 16px;
+  .overview-shortcuts {
+    display: none;
   }
 
-  .overview-recent {
-    grid-column: auto;
+  .overview-panel {
+    padding: 16px;
   }
 }
 
@@ -222,23 +218,6 @@
 
   .overview-welcome p {
     font-size: 12px;
-  }
-
-  .overview-shortcuts__grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .overview-requirement {
-    align-items: flex-start;
-    flex-wrap: wrap;
-  }
-
-  .overview-requirement__main {
-    flex-basis: calc(100% - 48px);
-  }
-
-  .overview-requirement .overview-status {
-    margin-left: 48px;
   }
 
   .overview-requirement__arrow {

@@ -1,0 +1,20 @@
+import type { ResourceSeedTag } from './resourceSeedTypes'
+
+const tag = (id: number, name: string, alias: string): ResourceSeedTag => ({ id, name, alias })
+
+export const TAG_EFFICIENCY = tag(1301, '效率工具', 'efficiency')
+export const TAG_DATA_SYNC = tag(1302, '数据同步', 'data-sync')
+export const TAG_CONNECTOR = tag(1303, '连接器', 'connector')
+export const TAG_AUTOMATION = tag(1304, '自动化', 'automation')
+export const TAG_ANALYTICS = tag(1305, '数据分析', 'analytics')
+export const TAG_AI_ASSISTANT = tag(1306, 'AI 助手', 'ai-assistant')
+export const TAG_FRONTEND = tag(1307, '前端工程', 'frontend')
+export const TAG_BACKEND = tag(1308, '后端服务', 'backend')
+export const TAG_DEVOPS = tag(1309, '运维部署', 'devops')
+export const TAG_COLLABORATION = tag(1310, '办公协作', 'collaboration')
+export const TAG_ECOMMERCE = tag(1311, '电商零售', 'ecommerce')
+export const TAG_CUSTOMER_SUPPORT = tag(1312, '客服支持', 'customer-support')
+export const TAG_SECURITY = tag(1313, '安全合规', 'security')
+export const TAG_DOCS_TEMPLATE = tag(1314, '文档模板', 'docs-template')
+export const TAG_TESTING = tag(1315, '测试工具', 'testing')
+export const TAG_NOTIFICATION = tag(1316, '消息通知', 'notification')

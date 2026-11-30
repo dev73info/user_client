@@ -6,7 +6,7 @@ vi.mock('@/api/http', () => ({
   requestJson: (...args: unknown[]) => requestJson(...args),
   authHeaders: (token: string, extra?: Record<string, string>) => ({
     Authorization: `Bearer ${token}`,
-    ...(extra ?? {}),
+    ...extra,
   }),
 }))
 

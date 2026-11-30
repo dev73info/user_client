@@ -5,12 +5,14 @@
 .mobile-resource-header {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   width: 100%;
   margin: 0;
   height: auto;
-  min-height: 56px;
-  padding: 6px 12px;
+  /* 与消息页共用同一档顶栏：min-height 52 起、被 38px 控件撑到 8+38+8+1 = 55；
+     内容左缩 8 / 右缩 12（工作台那条从 -8 通栏起、padding 16/14，落在屏幕上就是 8/12） */
+  min-height: 52px;
+  padding: 8px 12px 8px 8px;
   border: 0;
   border-radius: 0;
   background: transparent;
@@ -21,7 +23,8 @@
   display: flex;
   width: 100%;
   margin: 0;
-  padding: 0 12px 8px;
+  /* 与顶栏同一套内容内缩（左 8 / 右 12） */
+  padding: 0 12px 8px 8px;
 }
 
 .mobile-mode-row :deep(.resource-mode-switch) {
@@ -37,17 +40,20 @@
 .mobile-resource-menu-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
   flex: 0 0 auto;
-  min-height: 44px;
-  padding: 0 12px;
-  /* 通栏白底里控件用浅灰填充分层，和首页搜索、消息工具栏同一口径；描边留给 hover / 聚焦 */
+  /* 只留图标：36px 方形，与工作台顶栏的菜单键同一规格（浅蓝填充 + 主色图标，
+     即工作台 `--uw-blue-fill` / `--uw-blue-ink` 那一对取值）；描边留给 hover / 聚焦 */
+  width: 36px;
+  height: 36px;
+  min-height: 36px;
+  padding: 0;
   border: 1px solid transparent;
   border-radius: var(--73-radius-control);
-  background: var(--73-bg-soft);
-  color: var(--73-ink-soft);
-  font-size: 12px;
-  font-weight: 500;
+  background: color-mix(in srgb, var(--73-accent-soft) 90%, transparent);
+  color: var(--73-accent);
+  font-size: var(--mobile-app-bar-icon-size, 16px);
+  font-weight: 600;
   transition:
     border-color 160ms ease,
     color 160ms ease;
@@ -63,10 +69,11 @@
   align-items: center;
   flex: 1;
   min-width: 0;
-  gap: 9px;
+  gap: 8px;
   padding: 0 10px 0 12px;
-  /* 与两侧 44px 的筛选 / 排序按钮同高，顶栏里三件控件对齐 */
-  min-height: 44px;
+  /* 与消息页搜索框同高（38px），顶栏里各控件对齐 */
+  height: var(--mobile-app-bar-control-height, 38px);
+  min-height: var(--mobile-app-bar-control-height, 38px);
   border-radius: var(--73-radius-control);
   border: 1px solid transparent;
   background: var(--73-bg-soft);
@@ -85,9 +92,9 @@
 
 .mobile-search-icon {
   flex: 0 0 auto;
-  width: 18px;
-  height: 18px;
-  font-size: 18px;
+  width: var(--mobile-app-bar-icon-size, 16px);
+  height: var(--mobile-app-bar-icon-size, 16px);
+  font-size: var(--mobile-app-bar-icon-size, 16px);
   color: var(--73-ink-muted);
   transition: color 160ms ease;
 }
@@ -100,10 +107,11 @@
 .mobile-sort-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   flex: 0 0 auto;
-  min-height: 44px;
-  padding: 0 12px;
+  height: var(--mobile-app-bar-control-height, 38px);
+  min-height: var(--mobile-app-bar-control-height, 38px);
+  padding: 0 10px;
   border: 1px solid transparent;
   border-radius: var(--73-radius-control);
   background: var(--73-bg-soft);
@@ -124,7 +132,7 @@
 .mobile-search-input {
   flex: 1;
   min-width: 0;
-  height: 44px;
+  height: var(--mobile-app-bar-control-height, 38px);
   border: 0;
   outline: 0;
   appearance: none;
@@ -132,7 +140,7 @@
   caret-color: var(--73-accent);
   color: var(--73-ink);
   font: inherit;
-  font-size: 14px;
+  font-size: 13px;
   line-height: 1.4;
   text-overflow: ellipsis;
 }

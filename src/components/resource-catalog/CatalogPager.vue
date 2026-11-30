@@ -20,21 +20,34 @@ const emit = defineEmits<{
 </script>
 
 <template>
-  <nav class="catalog-pager" aria-label="结果分页">
+  <nav class="catalog-pager ui-pager" aria-label="结果分页">
     <button
       class="catalog-pager__btn"
       type="button"
+      aria-label="上一页"
       :disabled="!pageState.hasPrev"
       @click="emit('go-prev-page')"
     >
-      上一页
+      <svg viewBox="0 0 16 16" aria-hidden="true">
+        <path
+          d="M10 4l-4 4 4 4"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
     </button>
     <template v-for="(page, index) in pageNumbers" :key="`${page}-${index}`">
       <span v-if="page === '…'" class="catalog-pager__ellipsis" aria-hidden="true">…</span>
       <button
         v-else
         class="catalog-pager__btn"
-        :class="{ 'catalog-pager__btn--active': page === pageState.current }"
+        :class="{
+          'catalog-pager__btn--active': page === pageState.current,
+          'is-active': page === pageState.current,
+        }"
         type="button"
         :aria-current="page === pageState.current ? 'page' : undefined"
         @click="emit('go-page', page)"
@@ -45,10 +58,20 @@ const emit = defineEmits<{
     <button
       class="catalog-pager__btn"
       type="button"
+      aria-label="下一页"
       :disabled="!pageState.hasNext"
       @click="emit('go-next-page')"
     >
-      下一页
+      <svg viewBox="0 0 16 16" aria-hidden="true">
+        <path
+          d="M6 4l4 4-4 4"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
     </button>
   </nav>
 </template>

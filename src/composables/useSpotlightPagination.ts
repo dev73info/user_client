@@ -2,11 +2,17 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch, type Ref } 
 
 export type SpotlightPaginationItem = { key: string; label: string; page: number | null }
 
-/** 首页精选区每页 8 张（4 列 × 2 行）；改这个数会同时影响栅格高度锁与「跳到第 N 页」的可用范围。 */
-const DEFAULT_PAGE_SIZE = 8
+/** 首页精选区的基础每页条数；实际条数会按栅格列数向上取整，避免非末页留空位。 */
+export const SPOTLIGHT_BASE_PAGE_SIZE = 8
 /** 超过 9 页才折叠成「1 … n-1 n n+1 … last」，两侧各留 1 页。 */
 const PAGE_WINDOW = 1
 const MAX_FLAT_PAGES = 9
+
+/** 把基础每页条数向上取整到栅格列数的整数倍，避免非末页留下空位。 */
+export function resolveSpotlightPageSize(columns: number): number {
+  const normalized = Math.max(1, Math.floor(columns))
+  return Math.max(normalized, Math.ceil(SPOTLIGHT_BASE_PAGE_SIZE / normalized) * normalized)
+}
 
 /**
  * 精选资源区的分页（R047 从 `views/HomeView.vue` 拆出）。
@@ -25,17 +31,63 @@ export function useSpotlightPagination<T>(options: {
   items: Ref<readonly T[]>
   /** 分页要锁高度的栅格元素（组件模板 ref） */
   grid?: Ref<HTMLElement | null>
-  pageSize?: number
 }) {
-  const pageSize = options.pageSize ?? DEFAULT_PAGE_SIZE
+  const pageSize = ref(SPOTLIGHT_BASE_PAGE_SIZE)
   const page = ref(1)
 
-  const pageCount = computed(() => Math.max(1, Math.ceil(options.items.value.length / pageSize)))
+  const pageCount = computed(() =>
+    Math.max(1, Math.ceil(options.items.value.length / pageSize.value)),
+  )
 
   const pagedItems = computed(() => {
-    const start = (page.value - 1) * pageSize
-    return options.items.value.slice(start, start + pageSize)
+    const size = pageSize.value
+    const start = (page.value - 1) * size
+    return options.items.value.slice(start, start + size)
   })
+
+  /**
+   * 每页条数跟着栅格列数走：向上取整到列数的整数倍。
+   * 3 列时 8 → 9（正好 3 行），2 列时仍是 8（正好 4 行），避免第一页留空位却还有第二页。
+   */
+  function syncPageSizeWithGrid(el: HTMLElement) {
+    if (el.getBoundingClientRect().width <= 0) {
+      return
+    }
+
+    const template = getComputedStyle(el).gridTemplateColumns.trim()
+    if (!template || template === 'none' || template.startsWith('repeat(')) {
+      return
+    }
+
+    const columns = template.split(/\s+/).filter(Boolean).length
+    if (columns < 1) {
+      return
+    }
+
+    pageSize.value = resolveSpotlightPageSize(columns)
+  }
+
+  let gridResizeObserver: ResizeObserver | null = null
+
+  if (options.grid) {
+    watch(
+      options.grid,
+      (el) => {
+        gridResizeObserver?.disconnect()
+        gridResizeObserver = null
+        if (!el) {
+          return
+        }
+
+        syncPageSizeWithGrid(el)
+        if (typeof ResizeObserver === 'function') {
+          gridResizeObserver = new ResizeObserver(() => syncPageSizeWithGrid(el))
+          gridResizeObserver.observe(el)
+        }
+      },
+      { immediate: true, flush: 'post' },
+    )
+  }
 
   function goPage(target: number) {
     if (target < 1 || target > pageCount.value || target === page.value) {
@@ -139,6 +191,8 @@ export function useSpotlightPagination<T>(options: {
   })
 
   onBeforeUnmount(() => {
+    gridResizeObserver?.disconnect()
+    gridResizeObserver = null
     document.removeEventListener('click', handleJumpOutsideClick)
   })
 

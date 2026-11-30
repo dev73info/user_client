@@ -49,7 +49,12 @@ const emit = defineEmits<{
       <TIcon>
         <SwitchIcon />
       </TIcon>
-      <span>{{ isDevWorkbenchMode ? '切换到用户' : '切换到开发者' }}</span>
+      <span class="user-workbench__mode-switch-label user-workbench__mode-switch-label--full">
+        {{ isDevWorkbenchMode ? '切换到用户' : '切换到开发者' }}
+      </span>
+      <span class="user-workbench__mode-switch-label user-workbench__mode-switch-label--short">
+        {{ isDevWorkbenchMode ? '用户' : '开发者' }}
+      </span>
     </button>
     <button
       class="user-workbench__drawer-close"
@@ -186,6 +191,10 @@ const emit = defineEmits<{
   animation: workbench-mode-spin 360ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
+.user-workbench__mode-switch-label--short {
+  display: none;
+}
+
 @keyframes workbench-mode-spin {
   from {
     transform: rotate(0deg);
@@ -230,6 +239,24 @@ const emit = defineEmits<{
   .user-workbench__mode-switch {
     min-height: 32px;
     padding: 0 11px;
+  }
+}
+
+@media (max-width: 640px) {
+  .user-workbench__brand {
+    gap: 8px;
+  }
+
+  .user-workbench__mode-switch {
+    padding: 0 9px;
+  }
+
+  .user-workbench__mode-switch-label--full {
+    display: none;
+  }
+
+  .user-workbench__mode-switch-label--short {
+    display: inline;
   }
 }
 
