@@ -76,11 +76,9 @@ describe('buildDeveloperRanks', () => {
   })
 
   it(`只留前 ${RANK_LIMIT} 名`, () => {
-    const ranks = buildDeveloperRanks([
-      ...Array.from({ length: 8 }, (_, index) =>
+    const ranks = buildDeveloperRanks(Array.from({ length: 8 }, (_, index) =>
         resource({ creator: `dev${index}`, updated_at: localIso(index + 1, 10) }),
-      ),
-    ])
+      ))
 
     expect(ranks).toHaveLength(RANK_LIMIT)
     expect(ranks.map((rank) => rank.username)).toEqual(['dev7', 'dev6', 'dev5', 'dev4', 'dev3'])

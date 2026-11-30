@@ -8,7 +8,7 @@
   padding: 14px;
   border-radius: 12px;
   position: sticky;
-  top: 86px;
+  top: calc(var(--portal-header-footprint, 56px) + 14px);
 }
 
 .portal-resource-browser__menu {
@@ -68,7 +68,7 @@
 
 .portal-resource-browser__menu-trigger {
   position: sticky;
-  top: 86px;
+  top: calc(var(--portal-header-footprint, 56px) + 14px);
   z-index: 2;
   flex: 1;
   min-width: 0;

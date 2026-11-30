@@ -71,6 +71,7 @@ const emit = defineEmits<{
         <Transition name="workbench-mode" mode="out-in">
           <WorkbenchMenuNav
             :key="workbenchModeKey"
+            :open="open"
             :is-dev-workbench-mode="isDevWorkbenchMode"
             :dev-active-order-count="devActiveOrderCount"
             :visible-menu-groups="visibleMenuGroups"

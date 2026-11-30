@@ -1,5 +1,5 @@
-/* 资源卡骨架：竖向卡片 —— 16:9 封面（带价格与原创角标）、正文（标题 / 简介 / 作者行 / 标签）、
-   底部操作行。对应 Stitch「资源项目」亮色稿的卡片形态。 */
+/* 资源卡骨架：竖向卡片 —— 16:9 封面（带价格与原创角标）、正文（标题 / 简介 / 标签）、
+   底部作者信息与点赞。对应 Stitch「资源项目」亮色稿的卡片形态。 */
 
 .portal-resource-browser__card {
   position: relative;
@@ -16,9 +16,19 @@
     box-shadow var(--73-transition);
 }
 
+.portal-resource-browser__card.is-interactive {
+  cursor: pointer;
+}
+
 .portal-resource-browser__card:hover {
   border-color: var(--73-border-hover);
   box-shadow: var(--73-shadow-card-hover);
+}
+
+.portal-resource-browser__card.is-interactive:focus-visible {
+  outline: none;
+  border-color: var(--73-accent);
+  box-shadow: var(--73-focus-ring);
 }
 
 .portal-resource-browser__cover {
@@ -79,9 +89,10 @@
 .portal-resource-browser__meta-row {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
+  width: 100%;
   min-width: 0;
-  margin-top: auto;
 }
 
 .portal-resource-browser__updated {

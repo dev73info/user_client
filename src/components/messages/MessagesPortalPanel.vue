@@ -1,8 +1,12 @@
 <script setup lang="ts">
 import {
   TButton,
+  TDropdown,
+  TDropdownItem,
+  TDropdownMenu,
   TIcon,
   TInput,
+  Menu as MenuIcon,
   TOption,
   TPagination,
   TSelect,
@@ -47,6 +51,18 @@ const emit = defineEmits<{
   refresh: []
   vote: [item: ConversationHistoryDisclosure, decision: 'approved' | 'rejected']
 }>()
+
+const filterOptions: { value: MessageFilter; label: string }[] = [
+  { value: 'all', label: '全部' },
+  { value: 'active', label: '已开启' },
+  { value: 'pending', label: '待同步' },
+]
+
+function applyFilter(command: unknown) {
+  if (command === 'all' || command === 'active' || command === 'pending') {
+    filter.value = command
+  }
+}
 </script>
 
 <template>
@@ -57,7 +73,28 @@ const emit = defineEmits<{
       </div>
     </div>
 
-    <div class="wb-toolbar">
+    <div class="wb-toolbar mobile-app-bar">
+      <span class="messages-toolbar-filter mobile-app-bar__lead-wrap">
+        <TDropdown placement="bottom-start" @command="applyFilter">
+          <button class="mobile-app-bar__lead" type="button" aria-label="筛选消息" title="筛选消息">
+            <TIcon>
+              <MenuIcon />
+            </TIcon>
+          </button>
+          <template #dropdown>
+            <TDropdownMenu>
+              <TDropdownItem
+                v-for="option in filterOptions"
+                :key="option.value"
+                :command="option.value"
+                :class="{ 'is-active': filter === option.value }"
+              >
+                {{ option.label }}
+              </TDropdownItem>
+            </TDropdownMenu>
+          </template>
+        </TDropdown>
+      </span>
       <TSelect v-model="filter" class="wb-toolbar__field" aria-label="消息筛选">
         <TOption label="全部" value="all" />
         <TOption label="已开启" value="active" />
@@ -66,7 +103,7 @@ const emit = defineEmits<{
       <TInput
         v-model="keyword"
         clearable
-        class="wb-toolbar__search"
+        class="wb-toolbar__search mobile-app-bar__body"
         placeholder="搜索需求标题、编号、对方或消息"
         aria-label="搜索消息"
       >
@@ -76,7 +113,7 @@ const emit = defineEmits<{
           </TIcon>
         </template>
       </TInput>
-      <div class="wb-toolbar__actions">
+      <div class="wb-toolbar__actions mobile-app-bar__action">
         <span v-if="hasFilters" class="wb-toolbar__hint">
           筛选出 {{ filteredCount }} / {{ allCount }} 条
         </span>
@@ -88,8 +125,7 @@ const emit = defineEmits<{
         </TButton>
         <!-- 桌面端刷新在顶部读数条上；移动端读数条隐藏，这里补一颗（仅 640px 以下显示） -->
         <TButton
-          class="messages-toolbar-refresh"
-          icon-only
+          class="messages-toolbar-refresh mobile-app-bar__action-btn"
           aria-label="刷新消息"
           title="刷新消息"
           :loading="loading"
@@ -98,6 +134,7 @@ const emit = defineEmits<{
           <TIcon>
             <Refresh />
           </TIcon>
+          <span>刷新</span>
         </TButton>
       </div>
     </div>

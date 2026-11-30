@@ -11,7 +11,7 @@
 | `src/views/` | 页面组件，PascalCase 且以 `View` 结尾 | `PointsCenterView.vue`、`DevWalletView.vue` |
 | `src/components/` | 可复用组件，PascalCase，**不带** `View` 后缀 | `InvitePanel.vue`、`PublishModal.vue` |
 | `src/components/<域>/` | 只服务单一页面的子组件可以收进子目录 | `src/components/home/HomeHeroSection.vue` |
-| `src/composables/` | `useXxx.ts`，导出同名函数 | `useToast.ts` → `useToast()` |<!-- driftlint-ignore -->
+| `src/composables/` | `useXxx.ts`，导出同名函数 | `useClientPagination.ts` → `useClientPagination()` |<!-- driftlint-ignore -->
 | `src/stores/` | 文件名 camelCase，内部 `defineStore('名字', ...)` | `tagTree.ts`、`teamStore.ts` |
 | `src/api/` | **一个业务域一个文件**，camelCase；导出动词开头的函数 | `afterSales.ts` → `listAfterSales()` |
 | `src/shared/` | 跨页面纯逻辑，按业务域命名，不做副作用 | `requirementStatus.ts`、`invoiceAction.ts` |
@@ -30,7 +30,7 @@ import { computed, onMounted, ref } from 'vue'          // ① 框架
 import { useRouter } from 'vue-router'
 import { defineStore } from 'pinia'                     // ② 状态
 import { getMyPoints } from '@/api/points'               // ③ 站内（@/）
-import { useToast } from '@/composables/useToast'
+import { useClientPagination } from '@/composables/useClientPagination'
 
 import { TButton, TIcon, Search } from 'ui_73info'       // ④ 组件库（空行隔开）
 ```
@@ -85,12 +85,10 @@ import { TButton, TIcon, Search } from 'ui_73info'       // ④ 组件库（空�
 | 两个以上页面要用的纯计算（状态文案、金额换算、动作可用性） | `src/shared/<域>.ts` 纯函数 + 单测 |
 | 有生命周期的行为（分页、上传、SSE、草稿） | `src/composables/useXxx.ts` |<!-- driftlint-ignore -->
 
-`src/composables/useToast.ts` 的状态是**模块级单例**（`toastVisible` 等定义在函数外），所以在哪个组件里调 `useToast()` 拿到的都是同一个提示条。
-
 ## 六、用户提示与文案
 
-- **用户反馈以 `useToast().showToast(消息, 'success' | 'error' | 'info' | 'warning')` 为主**——全站约 55 个页面在用，
-  是新代码的默认选择。`TMessage` / `TMessageBox` 只在已经在用它的页面里沿用（如 `MallView.vue`），不要在同一个页面里混两套。
+- **用户反馈统一用 `ui_73info` 的 `TMessage`**（`TMessage.success / error / warning / info`）——全站只有这一套提示，
+  新代码直接沿用，不要再引入第二套 toast。一次只显示一条，后一条替换前一条。
 - 弹窗确认用 `TDialog`；`TMessageBox` 只有 `confirm` / `alert`，**没有带输入框的 `prompt`**，
   需要输入时自己在 `TDialog` 里搭（先例见 `RichTextEditor.vue`）。
 - 文案一律中文，与既有措辞风格一致；**注释也一律中文**。

@@ -138,19 +138,21 @@ describe('用户工作台总览', () => {
     expect(wrapper.get('.wb-strip').text()).toContain('2')
   })
 
-  it('待处理与最近需求按真实列表渲染', async () => {
+  it('待处理与最近需求合并成一张去重后的列表', async () => {
     const wrapper = await render()
 
-    expect(wrapper.findAll('.overview-requirement')).toHaveLength(2)
-    expect(wrapper.findAll('.overview-recent__row')).toHaveLength(3)
-    expect(wrapper.get('.overview-recent').text()).toContain('订单同步插件定制')
-    expect(wrapper.get('.overview-recent').text()).toContain('库存对账工具')
-    expect(wrapper.get('.overview-recent').text()).toContain('数据看板改版')
+    expect(wrapper.findAll('.overview-requirements')).toHaveLength(1)
+    expect(wrapper.findAll('.overview-requirement')).toHaveLength(3)
+    expect(wrapper.find('.overview-recent').exists()).toBe(false)
+    expect(wrapper.get('.overview-requirements').text()).toContain('订单同步插件定制')
+    expect(wrapper.get('.overview-requirements').text()).toContain('库存对账工具')
+    expect(wrapper.get('.overview-requirements').text()).toContain('数据看板改版')
+    expect(wrapper.get('.overview-requirement__title-row .overview-status').text()).toBeTruthy()
   })
 
   it('担保待付定金按接单 / 签约 / 付款三件事显示，与我的需求一致', async () => {
     const wrapper = await render()
-    expect(wrapper.get('.overview-recent').text()).toContain('待付定金')
+    expect(wrapper.get('.overview-requirements').text()).toContain('待付定金')
 
     // 还没绑定资源：其实还在等开发者接单，不能显示成「待付定金」
     mocks.requirements.mockResolvedValue([
@@ -160,8 +162,8 @@ describe('用户工作台总览', () => {
       },
     ])
     const unbound = await render()
-    expect(unbound.get('.overview-recent').text()).toContain('待接单')
-    expect(unbound.get('.overview-recent').text()).not.toContain('待付定金')
+    expect(unbound.get('.overview-requirements').text()).toContain('待接单')
+    expect(unbound.get('.overview-requirements').text()).not.toContain('待付定金')
 
     // 已接单但合同没双签：先等签约，付款按钮不能出现
     mocks.requirements.mockResolvedValue([requirements[0]])
@@ -171,8 +173,8 @@ describe('用户工作台总览', () => {
       party_b_signed: false,
     })
     const unsigned = await render()
-    expect(unsigned.get('.overview-recent').text()).toContain('待签合同')
-    expect(unsigned.get('.overview-recent').text()).not.toContain('待付定金')
+    expect(unsigned.get('.overview-requirements').text()).toContain('待签合同')
+    expect(unsigned.get('.overview-requirements').text()).not.toContain('待付定金')
   })
 
   it('快捷入口进入对应工作台路由', async () => {

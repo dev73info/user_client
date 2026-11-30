@@ -62,9 +62,9 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <header class="mobile-resource-header">
+  <header class="mobile-resource-header mobile-app-bar">
     <button
-      class="mobile-resource-menu-btn"
+      class="mobile-resource-menu-btn mobile-app-bar__lead"
       type="button"
       aria-label="打开筛选菜单"
       @click="emit('open-menu')"
@@ -73,7 +73,7 @@ onBeforeUnmount(() => {
         <MenuIcon />
       </TIcon>
     </button>
-    <form class="mobile-search-form" @submit.prevent>
+    <form class="mobile-search-form mobile-app-bar__body" @submit.prevent>
       <TIcon class="mobile-search-icon">
         <Search />
       </TIcon>
@@ -84,14 +84,18 @@ onBeforeUnmount(() => {
         placeholder="搜索公开资源..."
       />
     </form>
-    <div>
+    <div class="mobile-app-bar__action">
       <TDropdown
         trigger="click"
         placement="bottom-end"
         :min-width="sortMenuWidth"
         @command="(cmd) => emit('update:sortMode', cmd as 'latest' | 'like')"
       >
-        <button ref="sortTriggerRef" class="mobile-sort-btn" type="button">
+        <button
+          ref="sortTriggerRef"
+          class="mobile-sort-btn mobile-app-bar__action-btn"
+          type="button"
+        >
           <TIcon>
             <ArrowDown />
           </TIcon>

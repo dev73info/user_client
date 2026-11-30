@@ -63,7 +63,10 @@ const isStandaloneMessages = computed(() => String(route.name ?? '') === 'messag
   <main
     :class="[
       isDevWorkbench ? 'dev-page' : 'page-shell custom-page-shell profile-page messages-page',
-      { 'messages-page--standalone': isStandaloneMessages },
+      {
+        'messages-page--standalone': isStandaloneMessages,
+        'mobile-app-list-page': isStandaloneMessages,
+      },
     ]"
   >
     <!-- 顶部读数条：页面级刷新只留这一个入口（读数条右侧 __action 槽），卡片头不再重复给一颗 -->

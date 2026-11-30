@@ -5,6 +5,7 @@ import { TMessage } from 'ui_73info'
 
 import { HttpError } from '@/api/http'
 import BetaTag from '@/components/BetaTag.vue'
+import { useAuthorMarquee } from '@/composables/useAuthorMarquee'
 import {
   invalidateResourceListCache,
   likePublicMcResource,
@@ -12,7 +13,6 @@ import {
 } from '@/api/resources'
 import { useAuthStore } from '@/stores/auth'
 import { isPointsResource, isPricedResource } from '@/shared/resourceSale'
-import { useAuthorMarquee } from '@/composables/useAuthorMarquee'
 import {
   formatUpdatedAt,
   titleSizeClass,
@@ -21,16 +21,22 @@ import {
 
 /**
  * 桌面资源列表里的一张卡：封面（失败退图标）、标题（长标题缩字号压两行）、
- * 作者 / 开发者胶囊（放不下时左右往返滚动）、更新时间、售价与原创转载 chip、
- * 简介、标签、点赞与「查看详情」。
+ * 售价与原创转载 chip、简介、标签，以及底部的作者 / 开发者（溢出时左右滚动）、
+ * 更新时间与点赞。
  *
- * 从 `ResourceCatalog.vue` 的模板里整块搬出来，结构与文案未改。点赞是卡片自己的动作
- * （赞态就落在这一条卡片数据上，失败会回滚），未登录时仍引导去登录；
- * 「查看详情」只把点击抛给列表，跳转口径（主从双栏 or 页内详情态）仍由列表决定。
+ * 卡片本身是唯一入口，点击 / Enter / Space 都抛 `open`；点赞按钮 `stop` 住点击与键盘事件，
+ * 避免一次操作同时进入详情。跳转口径（主从双栏 or 页内详情态）仍由列表决定。
  */
-const props = defineProps<{
-  card: McCardItem
-}>()
+const props = withDefaults(
+  defineProps<{
+    card: McCardItem
+    /** 预览摘要里只展示卡面，不承担进入详情的交互。 */
+    interactive?: boolean
+  }>(),
+  {
+    interactive: true,
+  },
+)
 
 const emit = defineEmits<{
   open: []
@@ -44,8 +50,29 @@ const fallbackIcon = computed(() => '📁')
 
 const { observe: observeAuthorMarquee } = useAuthorMarquee()
 
+const authorTitle = computed(() => {
+  const author = props.card.author || '未知'
+  return props.card.developer ? `作者：${author}；开发者：${props.card.developer}` : `作者：${author}`
+})
+
 function onCoverError(card: McCardItem) {
   card.coverFailed = true
+}
+
+function openCard() {
+  if (props.interactive) {
+    emit('open')
+  }
+}
+
+function onCardKeydown(event: KeyboardEvent) {
+  if (!props.interactive || event.target !== event.currentTarget) {
+    return
+  }
+  if (event.key === 'Enter' || event.key === ' ') {
+    event.preventDefault()
+    emit('open')
+  }
 }
 
 function openLikeLogin() {
@@ -93,7 +120,15 @@ async function toggleCardLike(card: McCardItem) {
 </script>
 
 <template>
-  <article class="portal-resource-browser__card">
+  <article
+    class="portal-resource-browser__card"
+    :class="{ 'is-interactive': props.interactive }"
+    :role="props.interactive ? 'link' : undefined"
+    :tabindex="props.interactive ? 0 : undefined"
+    :aria-label="props.interactive ? `查看资源：${props.card.title}` : undefined"
+    @click="openCard"
+    @keydown="onCardKeydown"
+  >
     <div class="portal-resource-browser__cover">
       <img
         v-if="props.card.coverUrl && !props.card.coverFailed"
@@ -137,14 +172,28 @@ async function toggleCardLike(card: McCardItem) {
     </div>
 
     <div class="portal-resource-browser__body">
-      <h3 :class="titleSizeClass(props.card.title)">{{ props.card.title }}</h3>
-      <p class="portal-resource-browser__desc">{{ props.card.description }}</p>
+      <h3 :class="titleSizeClass(props.card.title)" :title="props.card.title">
+        {{ props.card.title }}
+      </h3>
+      <p class="portal-resource-browser__desc" :title="props.card.description">
+        {{ props.card.description }}
+      </p>
 
+      <div
+        v-if="props.card.tags.length"
+        class="portal-resource-browser__tags"
+        :title="props.card.tags.join('、')"
+      >
+        <span v-for="tag in props.card.tags" :key="`${props.card.id}-${tag}`">{{ tag }}</span>
+      </div>
+    </div>
+
+    <div class="portal-resource-browser__footer">
       <div class="portal-resource-browser__meta-row">
-        <p class="portal-resource-browser__author-pill">
-          <span class="portal-resource-browser__author-pill-label">作者</span>
+        <p class="portal-resource-browser__author-pill" :title="authorTitle">
           <span :ref="observeAuthorMarquee" class="portal-resource-browser__author-pill-viewport">
             <span class="portal-resource-browser__author-pill-track">
+              <span class="portal-resource-browser__author-pill-label">作者</span>
               <span
                 :class="{
                   'username-gradient':
@@ -155,12 +204,8 @@ async function toggleCardLike(card: McCardItem) {
                 "
                 >{{ props.card.author || '未知' }}</span
               >
-            </span>
-          </span>
-          <template v-if="props.card.developer">
-            <span class="portal-resource-browser__author-pill-label">开发者</span>
-            <span :ref="observeAuthorMarquee" class="portal-resource-browser__author-pill-viewport">
-              <span class="portal-resource-browser__author-pill-track">
+              <template v-if="props.card.developer">
+                <span class="portal-resource-browser__author-pill-label">开发者</span>
                 <span
                   :class="{
                     'username-gradient':
@@ -175,46 +220,28 @@ async function toggleCardLike(card: McCardItem) {
                   "
                   >{{ props.card.developer }}</span
                 >
-              </span>
+              </template>
             </span>
-          </template>
+          </span>
         </p>
+      </div>
+      <div class="portal-resource-browser__footer-bottom">
         <span class="portal-resource-browser__updated">
           <span v-for="part in formatUpdatedAt(props.card.updatedAt)" :key="part">{{ part }}</span>
         </span>
+        <button
+          class="portal-resource-browser__like"
+          type="button"
+          :class="{ 'portal-resource-browser__like--active': props.card.likedByMe }"
+          :disabled="props.card.likeSubmitting"
+          :aria-pressed="props.card.likedByMe"
+          @click.stop="toggleCardLike(props.card)"
+          @keydown.stop
+        >
+          <span aria-hidden="true">{{ props.card.likedByMe ? '♥' : '♡' }}</span>
+          <span>{{ props.card.likeCount }}</span>
+        </button>
       </div>
-
-      <div v-if="props.card.tags.length" class="portal-resource-browser__tags">
-        <span v-for="tag in props.card.tags" :key="`${props.card.id}-${tag}`">{{ tag }}</span>
-      </div>
-    </div>
-
-    <div class="portal-resource-browser__footer">
-      <button
-        class="portal-resource-browser__like"
-        type="button"
-        :class="{ 'portal-resource-browser__like--active': props.card.likedByMe }"
-        :disabled="props.card.likeSubmitting"
-        :aria-pressed="props.card.likedByMe"
-        @click="toggleCardLike(props.card)"
-      >
-        <span aria-hidden="true">{{ props.card.likedByMe ? '♥' : '♡' }}</span>
-        <span>{{ props.card.likeCount }}</span>
-      </button>
-      <button
-        class="portal-resource-browser__action"
-        :class="{
-          'is-paid': isPricedResource(
-            props.card.priceFen,
-            props.card.pricePoints,
-            props.card.minVersionPriceFen,
-          ),
-        }"
-        type="button"
-        @click="emit('open')"
-      >
-        查看详情
-      </button>
     </div>
   </article>
 </template>

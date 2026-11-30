@@ -10,7 +10,7 @@ import type { McCardItem } from '@/components/resource-catalog/resourceCatalogMo
  *
  * 接口资源不进大厅、首页精选与公开搜索，没有这张卡的落地页，父级整块不渲染
  * （主栏随之占满一行）。这里只接收算好的展示值，不碰表单状态；
- * 点赞与「查看详情」是卡片在外面的动作，预览里整块页脚隐藏。
+ * 点赞是卡片在外面的动作，预览里只隐藏点赞，作者与更新时间仍保留。
  */
 const props = defineProps<{
   coverPreview: string
@@ -64,7 +64,7 @@ const card = computed<McCardItem>(() => ({
     <TCard class="dev-surface-card dev-surface-card--sticky">
       <h3 class="dev-section-title">预览摘要</h3>
       <div class="dev-preview-aside__card">
-        <ResourceCatalogCardItem :card="card" />
+        <ResourceCatalogCardItem :card="card" :interactive="false" />
       </div>
     </TCard>
   </aside>
@@ -76,8 +76,8 @@ const card = computed<McCardItem>(() => ({
   margin-top: 12px;
 }
 
-/* 预览里不出现点赞与「查看详情」：卡片页脚整块隐藏 */
-.dev-preview-aside__card :deep(.portal-resource-browser__footer) {
+/* 预览里不出现点赞：作者与更新时间仍属于卡面信息 */
+.dev-preview-aside__card :deep(.portal-resource-browser__like) {
   display: none;
 }
 </style>

@@ -131,15 +131,16 @@ describe('spotlightCategoryBadge', () => {
 })
 
 describe('spotlightTagChips', () => {
-  it('去重后最多取 3 个标签，且压平多余空白', () => {
+  it('去重后展示全部标签，且压平多余空白', () => {
     const resource = resourceOf({
       tag_selections: [
         tagSelection(['客户端'], [' Forge ', 'Fabric', 'Forge']),
         tagSelection(['版本'], ['1.20', '1.21']),
+        tagSelection(['场景'], ['联机', '备份']),
       ],
     })
 
-    expect(spotlightTagChips(resource)).toEqual(['Forge', 'Fabric', '1.20'])
+    expect(spotlightTagChips(resource)).toEqual(['Forge', 'Fabric', '1.20', '1.21', '联机', '备份'])
   })
 
   it('没有标签时给空数组（模板据此隐藏 meta 行）', () => {

@@ -3,6 +3,7 @@ import { mount } from '@vue/test-utils'
 
 import type { PublicMcResourceItem } from '@/api/resources'
 import SpotlightResourceSection from '@/components/home/SpotlightResourceSection.vue'
+import { resolveSpotlightPageSize } from '@/composables/useSpotlightPagination'
 import { publicResourceFixture as resourceFixture } from './homeSpotlightFixtures'
 
 /**
@@ -24,6 +25,12 @@ function renderSection(resources: PublicMcResourceItem[], likeSubmittingIds = ne
 }
 
 describe('SpotlightResourceSection 精选资源区', () => {
+  it('每页条数按栅格列数向上取整，3 列时用 9 条填满 3 行', () => {
+    expect(resolveSpotlightPageSize(3)).toBe(9)
+    expect(resolveSpotlightPageSize(2)).toBe(8)
+    expect(resolveSpotlightPageSize(1)).toBe(8)
+  })
+
   it('12 条资源只渲染第一页 8 张卡，并给出两个页码', () => {
     const resources = Array.from({ length: 12 }, (_, index) => resourceFixture({ id: index + 1 }))
     const wrapper = renderSection(resources)
@@ -95,6 +102,33 @@ describe('SpotlightResourceSection 精选资源区', () => {
 
     await wrapper.find('.portal-link-btn').trigger('click')
     expect(wrapper.emitted('more')).toHaveLength(1)
+  })
+
+  it('卡片标签不截断，资源佩戴多少个就渲染多少个', () => {
+    const tags = ['后端', '数据库', '脚本工具', '开源', 'MIT', 'Docker', 'TypeScript']
+    const wrapper = renderSection([
+      resourceFixture({
+        id: 6,
+        tag_selections: [
+          {
+            group_id: 1,
+            group_name: '标签',
+            group_path: ['程序开发', '程序', '标签'],
+            tag_ids: tags.map((_, index) => index + 1),
+            tag_names: tags,
+          },
+        ],
+      }),
+    ])
+
+    expect(
+      wrapper.findAll('.portal-spotlight-card__meta-row .portal-tag').map((node) => node.text()),
+    ).toEqual(tags)
+    expect(wrapper.get('.portal-spotlight-card__body h3').attributes('title')).toBe('资源 6')
+    expect(wrapper.get('.portal-spotlight-card__body p').attributes('title')).toBeTruthy()
+    expect(wrapper.get('.portal-spotlight-card__meta-row').attributes('title')).toBe(
+      tags.join('、'),
+    )
   })
 
   it('精选角标是金星 + 「精选」文字，普通资源也进入同一列表', () => {

@@ -101,52 +101,7 @@
 .catalog-pager {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-}
-
-.catalog-pager__btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 28px;
-  height: 28px;
-  padding: 0 10px;
-  border: 1px solid var(--card-border);
-  border-radius: 999px;
-  background: var(--bg-soft);
-  color: var(--73-ink-soft);
-  font: inherit;
-  font-size: 12px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  cursor: pointer;
-  transition:
-    background 160ms ease,
-    border-color 160ms ease,
-    color 160ms ease;
-}
-
-.catalog-pager__btn:hover:not(:disabled) {
-  border-color: color-mix(in srgb, var(--73-accent) 40%, transparent);
-  color: var(--accent);
-}
-
-.catalog-pager__btn:disabled {
-  cursor: not-allowed;
-  opacity: 0.45;
-}
-
-.catalog-pager__btn--active {
-  border-color: transparent;
-  background: var(--accent);
-  color: var(--73-surface-strong);
-}
-
-.catalog-pager__ellipsis {
-  padding: 0 2px;
-  color: var(--73-ink-placeholder);
-  font-size: 12px;
-  font-weight: 700;
+  gap: 4px;
 }
 
 .catalog-layout-page__browser {

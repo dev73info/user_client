@@ -47,13 +47,13 @@ export function spotlightCategoryBadge(resource: ResourceCardSource): string {
 
 /**
  * 卡片 meta：与资源详情页的标签行一致，按分组顺序展示标签名胶囊（如 客户端 / 26.2.X / Forge）。
- * 单卡最多取 3 个，超出部分不展示，避免窄卡片被标签撑高。
+ * 首页卡片把资源当前佩戴的标签全部展示，不再截断；卡片本身按内容自然撑高。
  */
-export function spotlightTagChips(resource: ResourceCardSource, limit = 3): string[] {
+export function spotlightTagChips(resource: ResourceCardSource): string[] {
   const names = resource.tag_selections.flatMap((selection) =>
     selection.tag_names.map((tag) => normalizeTagName(tag)).filter(Boolean),
   )
-  return Array.from(new Set(names)).slice(0, limit)
+  return Array.from(new Set(names))
 }
 
 /** 卡片作者名口径：`author` → `creator` → 「匿名作者」。 */

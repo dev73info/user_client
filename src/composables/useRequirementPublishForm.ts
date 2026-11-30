@@ -83,7 +83,7 @@ export function useRequirementPublishForm(options: UseRequirementPublishFormOpti
   const pendingAgentDraft = options.mode === 'publish' ? consumePendingAgentDraft() : null
   const form = reactive<RequirementPublishFormValues>({
     ...emptyForm(),
-    ...(pendingAgentDraft ?? {}),
+    ...pendingAgentDraft,
   })
   const includeDevelopmentCycle = options.includeDevelopmentCycle ?? true
 
